@@ -1,34 +1,33 @@
 <p>show-message works!</p>
-
-<table class="table">
-  <thead>
+<table class="table align-middle"> <thead>
     <tr>
       <th scope="col">id</th>
-      <th scope="col">NoControl</th>
-      <th scope="col">name</th>
-      <th scope="col">content</th>
-      <th scope="col">imagen</th>
+      <th scope="col">Foto</th> <th scope="col">NumControl</th>
+      <th scope="col">Name</th>
+      <th scope="col">Content</th>
     </tr>
   </thead>
   <tbody>
-    ngFor
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>@mdo</td>
-    </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>John</td>
-      <td>Doe</td>
-      <td>@social</td>
-    </tr>
+    @for (message of messages; track message.id) {
+      <tr>
+        <th scope="row">{{ message.id }}</th>
+        
+        <td>
+          <img [src]="message.imagen" alt="Foto de {{ message.name }}" width="120" height="120" class="rounded-circle shadow-sm">
+        </td>
+
+        <td>{{ message.noControl }}</td>
+        <td>{{ message.name }}</td>
+        <td>{{ message.content }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5" class="text-center">No hay mensajes o están cargando...</td>
+      </tr>
+    }
   </tbody>
 </table>
+
+@if (error) {
+  <p class="text-danger fw-bold">{{ error }}</p>
+}
